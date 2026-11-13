@@ -80,14 +80,11 @@ $("#character-a").click(function(){
         counterA=counterA+1;
         counterB=1000;
     }
-
     else if (counterA == counterB) {
          $("#chat").append("<p>Gojo:" + messagesA[counterA]+ "</p> ");
         counterA=counterA+1;
     }
-
     else if (counterA > 3000) {}
-
 });
 
 $("#character-b").click(function(){
@@ -98,7 +95,6 @@ $("#character-b").click(function(){
 
         counterB=counterB+1;
     }
-
 });
 
 $("#answer-green").click(function () {
@@ -115,5 +111,45 @@ $("#answer-pink").click(function () {
     $("#chat").append("<p>Geto: If I were able to become you, this moment woould be a lot more grounded dont you think? </p>");
     $("#answers").css("display", "none");
 
-
 });
+
+let following = false;
+
+$("#blue").click(function () {
+  $(this).toggleClass("transformed");
+});
+
+$("#blue").hover(
+  function () {
+    $("#bluethought").stop(true, true).slideDown(300);
+  },
+  function () {
+    $("#bluethought").stop(true, true).slideUp(300);
+  }
+);
+
+$("#red").click(function () {
+  $(this).toggleClass("transformed");
+});
+
+$("#red").hover(
+  function () {
+    $("#redthought").stop(true, true).slideDown(300);
+  },
+  function () {
+    $("#redthought").stop(true, true).slideUp(300);
+  }
+);
+
+$("#purple").click(function () {
+  $(this).toggleClass("transformed");
+});
+
+$("#purple").hover(
+  function () {
+    $("#purplethought").stop(true, true).slideDown(300);
+  },
+  function () {
+    $("#purplethought").stop(true, true).slideUp(300);
+  }
+);
