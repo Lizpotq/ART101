@@ -1,32 +1,34 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inspect an item</title>
-    <link rel="stylesheet" href="inspect.css">
-    <script src="jquery-3.7.1.min.js"></script>
+  <head>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=EG+Garamond:wght@400;500;600;700&family=Fira+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="inspect.css" />
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="inspect.js" defer></script>
+  <title>Pomodoro App</title>
 </head>
 <body>
-    <p>Click an image to inspect the item.</p>
-    <div id="items">
-        <button id="item-a" type="button">
-            <img src=" " alt="" width="80" height="80">
-            <span>Striped circle</span>
-        </button>
-        <button id="item-b" type="button">
-            <img src=" " alt="" width="80" height="80">
-            <span>Dotted square</span>
-        </button>
+  <div class="app-container">
+  <h1>pomodoro</h1>
+  <div class="app-message">press start to begin</div>
+  <div class="app-circle">
+    <div class="circle-shape">
+      <div class="semi-circle right-side circle-mask"></div>
+      <div class="semi-circle right-side circle"></div>
+      <div class="semi-circle left-side circle-mask"></div>
+      <div class="semi-circle left-side circle"></div>
     </div>
-    <!-- The display function fills this one details area. -->
-    <div id="details" aria-live="polite">
-        <img id="detail-image" alt="" width="110" height="110">
-        <div>
-            <h2 id="detail-name"> </h2>
-            <p id="detail-description"> </p>
-        </div>
+    <div class="app-counter-box">
+      <p><span class="minutes">25</span>:<span class="seconds">00</span></p>
     </div>
-</body>
+    <button class="btn-start">start</button>
+  </div>
+</div>
+  </body>
+  <script src="./app.js"></script>
 </html>

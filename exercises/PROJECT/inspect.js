@@ -1,41 +1,43 @@
-// Each object keeps one item's related values under named properties.
-let itemA = {
-    name: "Striped circle",
-    description: "A light circle with three dark stripes.",
-    image: "striped-circle.svg"
+const bells = new Audio("./sounds/bell.wav");
+const startBtn = document.querySelector(".btn-start");
+const session = document.querySelector(".minutes");
+let myInterval;
+let state = true;
+let totalSeconds; 
+
+const appTimer = () => {
+  const sessionAmount = Number.parseInt(session.textContent);
+
+  if (state) {
+    state = false;
+    totalSeconds = sessionAmount * 60;
+
+    const updateSeconds = () => {
+  const minuteDiv = document.querySelector(".minutes");
+  const secondDiv = document.querySelector(".seconds");
+
+  totalSeconds--;
+
+  let minutesLeft = Math.floor(totalSeconds / 60);
+  let secondsLeft = totalSeconds % 60;
+
+  if (secondsLeft < 10) {
+    secondDiv.textContent = "0" + secondsLeft;
+  } else {
+    secondDiv.textContent = secondsLeft;
+  }
+  minuteDiv.textContent = `${minutesLeft}`;
+
+  if (minutesLeft === 0 && secondsLeft === 0) {
+    bells.play();
+    clearInterval(myInterval);
+  }
 };
 
-let itemB = {
-    name: "Dotted square",
-    description: "A dark square with four light dots.",
-    image: "dotted-square.svg"
+    myInterval = setInterval(updateSeconds, 1000);
+  } else {
+    alert("Session has already started.");
+  }
 };
 
-// The parameter item receives whichever object we pass to this function.
-function showItem(item) {
-    // The dot reads a property; .text(...) displays its value.
-    $("#detail-name").text(item.name);
-    $("#detail-description").text(item.description);
-    // .attr(...) changes the image's file path and alternative text.
-    $("#detail-image").attr("src", item.image);
-    $("#detail-image").attr("alt", item.name);
-}
-
-// .click(...) runs this function when #item-a is clicked.
-$("#item-a").click(function () {
-    showItem(itemA);
-    console.log(showItem)
-    $("#output").html(message);
-
-});
-
-$("#item-b").click(function () {
-    showItem(itemB);
-    console.log(showItem)
-    $("#output").html(message);
-});
-
-// Display the first item's details when the page opens.
-showItem(itemA);
-
-
+startBtn.addEventListener("click", appTimer);
